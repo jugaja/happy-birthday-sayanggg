@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      min-height:100vh;
+      background:linear-gradient(135deg,#667eea,#764ba2);
+      color:#fff;
+      overflow:hidden;
+    }
+
+    /* SLIDES */
+    .slide{
+      position:absolute;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:24px;
+    }
+    .slide.active{display:flex}
+
+    .card{
+      background:rgba(255,255,255,.15);
+      backdrop-filter:blur(12px);
+      border-radius:28px;
+      padding:28px;
+      max-width:420px;
+      width:100%;
+      box-shadow:0 30px 60px rgba(0,0,0,.35);
+      animation:fadeUp 1s ease;
+    }
+
+    @keyframes fadeUp{
+      from{opacity:0; transform:translateY(30px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    h1{margin:0;font-size:34px}
+    p{opacity:.9}
+
+    .btn{
+      margin-top:20px;
+      border:none;
+      padding:14px 26px;
+      border-radius:999px;
+      background:linear-gradient(135deg,#ffecd2,#fcb69f);
+      color:#333;
+      font-weight:600;
+      cursor:pointer;
+      transition:.25s;
+    }
+    .btn:hover{transform:scale(1.05)}
+
+    /* PHOTO */
+    .photo{
+      width:180px;
+      height:180px;
+      margin:16px auto;
+      border-radius:50%;
+      overflow:hidden;
+      border:5px solid rgba(255,255,255,.6);
+      box-shadow:0 10px 30px rgba(0,0,0,.4);
+    }
+    .photo img{width:100%;height:100%;object-fit:cover}
+
+    /* GALLERY */
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:8px;
+      margin-top:16px;
+    }
+    .gallery img{
+      width:100%;
+      height:90px;
+      object-fit:cover;
+      border-radius:12px;
+      cursor:pointer;
+      transition:.2s;
+    }
+    .gallery img:hover{transform:scale(1.05)}
+
+    /* CONFETTI */
+    .confetti{
+      position:absolute;
+      width:8px;height:14px;
+      top:-20px;
+      animation:fall linear forwards;
+    }
+    @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+
+    /* FLOAT HEARTS */
+    .heart{
+      position:absolute;
+      bottom:-20px;
+      font-size:20px;
+      animation:floatUp 6s linear forwards;
+    }
+    @keyframes floatUp{to{transform:translateY(-110vh);opacity:0}}
+
+    audio{display:none}
+  </style>
+</head>
+<body>
+
+<!-- SLIDE 1 -->
+<div class="slide active" id="s1">
+  <div class="card">
+    <h1>🎂 Happy Birthday!</h1>
+    <p>Ada sesuatu yang spesial untukmu ✨</p>
+    <button class="btn" onclick="nextSlide()">Mulai 🎁</button>
+  </div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" id="s2">
+  <div class="card">
+    <h1>Ini Kamu 💖</h1>
+    <div class="photo">
+      <!-- GANTI FOTO UTAMA DI SINI -->
+      <img src="https://picsum.photos/400/400?random=1" alt="foto">
+    </div>
+    <p>Hari ini adalah hari spesialmu 🌟</p>
+    <button class="btn" onclick="nextSlide()">Lanjut ➡️</button>
+  </div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide" id="s3">
+  <div class="card">
+    <h1>Kenangan Indah 📸</h1>
+    <p>Klik foto untuk melihat momen manis</p>
+    <div class="gallery">
+      <!-- GANTI FOTO GALERI DI SINI -->
+      <img src="https://picsum.photos/200/200?1" onclick="showHeart()">
+      <img src="https://picsum.photos/200/200?2" onclick="showHeart()">
+      <img src="https://picsum.photos/200/200?3" onclick="showHeart()">
+      <img src="https://picsum.photos/200/200?4" onclick="showHeart()">
+      <img src="https://picsum.photos/200/200?5" onclick="showHeart()">
+      <img src="https://picsum.photos/200/200?6" onclick="showHeart()">
+    </div>
+    <button class="btn" onclick="nextSlide()">Terakhir 🎉</button>
+  </div>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide" id="s4">
+  <div class="card">
+    <h1>🎉 Doa Terbaik 🎉</h1>
+    <p>Semoga panjang umur, sehat selalu,
+    dan semua impianmu tercapai 🤍</p>
+    <button class="btn" onclick="celebrate()">Rayakan 🎊</button>
+  </div>
+</div>
+
+<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+
+<script>
+  let slide = 1;
+  const music = document.getElementById('music');
+
+  function nextSlide(){
+    document.getElementById('s'+slide).classList.remove('active');
+    slide++;
+    document.getElementById('s'+slide).classList.add('active');
+    if(slide===2) music.play();
+  }
+
+  function celebrate(){
+    for(let i=0;i<120;i++) createConfetti();
+    setInterval(createHeart,500);
+  }
+
+  function createConfetti(){
+    const c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=`hsl(${Math.random()*360},80%,60%)`;
+    c.style.animationDuration=3+Math.random()*3+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),6000);
+  }
+
+  function createHeart(){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.textContent='💖';
+    h.style.left=Math.random()*100+'vw';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  }
+
+  function showHeart(){
+    for(let i=0;i<6;i++) createHeart();
+  }
+</script>
+
+</body>
+</html>
